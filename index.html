@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spray of the days</title>
+  <meta name="description" content="An audiovisual piece: a basketball, and a world that grows up around it — park, high school, city, and memories spreading like waves — synced to the original track “spray of the days”." />
+  <meta property="og:title" content="spray of the days" />
+  <meta property="og:description" content="A first-person 3D audiovisual piece built with Three.js, GLSL and the Web Audio API." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff6a2b' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="canvas" aria-label="audio visualizer"></canvas>
+
+  <header id="credit">
+    <span class="title">spray of the days</span>
+    <span id="section"></span>
+  </header>
+
+  <div id="prompt">CLICK TO PLAY</div>
+
+  <div id="hud">
+    <button id="mute" type="button">SOUND ON</button>
+    <span id="time">0:00 / 0:00</span>
+  </div>
+
+  <div id="seek" role="slider" aria-label="seek">
+    <div id="seek-track"></div>
+    <div id="seek-ticks"></div>
+    <div id="seek-fill"></div>
+    <span id="seek-hover"></span>
+  </div>
+
+  <footer id="hint">
+    <span>KEYS 1–6 · JUMP TO SECTION</span>
+    <button id="file-btn" type="button">LOAD / DROP AUDIO FILE</button>
+  </footer>
+
+  <pre id="debug" hidden></pre>
+  <input id="file-input" type="file" accept="audio/*" hidden />
+
+  <noscript>This piece needs JavaScript and WebGL.</noscript>
+  <script>
+    // Browsers block ES modules and Web Audio analysis on file:// — say so instead of failing silently.
+    if (location.protocol === 'file:') {
+      document.getElementById('prompt').textContent = 'OPEN THROUGH A LOCAL SERVER — SEE README';
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+:root {
+  --bg: #060607;
+  --fg: #f2f2ee;
+  --fg-dim: rgba(242, 242, 238, 0.55);
+  --fg-ghost: rgba(242, 242, 238, 0.22);
+  --accent: #ff6a2b;
+  --font: "Helvetica Neue", "Inter", "Hiragino Sans", -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* ---- prompt ---- */
+#prompt {
+  position: fixed;
+  left: 50%;
+  top: 67%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.6s ease;
+}
+
+/* ---- credit / section ---- */
+#credit {
+  position: fixed;
+  left: 28px;
+  top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+#credit .title { color: var(--fg-dim); }
+#section {
+  color: var(--fg-ghost);
+  min-height: 1em;
+  transition: color 0.6s;
+}
+body.playing #section { color: var(--fg-dim); }
+
+/* ---- HUD (top right) ---- */
+#hud {
+  position: fixed;
+  right: 28px;
+  top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--fg-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+#mute { padding: 4px 0; transition: color 0.3s; }
+#mute:hover { color: var(--fg); }
+#time { font-variant-numeric: tabular-nums; }
+
+/* ---- seek bar ---- */
+#seek {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+#seek-track, #seek-fill, #seek-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13px;
+  height: 1px;
+  transition: height 0.2s, bottom 0.2s;
+}
+#seek-track { background: var(--fg-ghost); }
+#seek-fill {
+  background: var(--fg);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+#seek-ticks i {
+  position: absolute;
+  bottom: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--accent);
+  opacity: 0.8;
+}
+#seek:hover #seek-track, #seek:hover #seek-fill { height: 3px; bottom: 12px; }
+#seek-hover {
+  position: absolute;
+  bottom: 22px;
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--fg-dim);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+#seek:hover #seek-hover { opacity: 1; }
+
+body.playing #hud,
+body.playing #seek { opacity: 1; pointer-events: auto; }
+
+/* ---- hint (idle only) ---- */
+#hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  font-size: 9px;
+  letter-spacing: 0.36em;
+  color: var(--fg-ghost);
+  text-transform: uppercase;
+  transition: opacity 0.8s ease;
+}
+#file-btn { transition: color 0.3s; }
+#file-btn:hover { color: var(--fg); }
+body.playing #hint { opacity: 0; pointer-events: none; }
+
+body.dragging::after {
+  content: "";
+  position: fixed;
+  inset: 12px;
+  border: 1px dashed var(--fg-dim);
+  pointer-events: none;
+}
+
+/* stay readable over both the sunlit park and the night city */
+#prompt, #credit, #hud, #seek, #hint, #debug { mix-blend-mode: difference; }
+
+/* ---- debug overlay (D key) ---- */
+#debug {
+  position: fixed;
+  left: 28px;
+  bottom: 48px;
+  font: 10px/1.5 ui-monospace, Menlo, monospace;
+  color: var(--fg-dim);
+  pointer-events: none;
+  white-space: pre;
+}
+
+@media (max-width: 640px) {
+  #credit { left: 18px; top: 18px; }
+  #hud { right: 18px; top: 14px; gap: 14px; }
+  #hint { flex-direction: column; align-items: center; gap: 10px; }
+}
